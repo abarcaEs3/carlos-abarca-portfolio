@@ -7,7 +7,13 @@ document.documentElement.classList.add("js");
 
 const themeToggle = document.querySelector(".theme-toggle");
 
-const savedTheme = localStorage.getItem("theme");
+let savedTheme = null;
+
+try {
+  savedTheme = window.localStorage.getItem("theme");
+} catch {
+  // Storage may be disabled; keep the default theme and continue initializing the page.
+}
 
 if (savedTheme === "light") {
   document.body.classList.add("light-theme");
@@ -30,7 +36,11 @@ themeToggle.addEventListener("click", () => {
     isLight ? "Switch to dark theme" : "Switch to light theme"
   );
 
-  localStorage.setItem("theme", isLight ? "light" : "dark");
+  try {
+    window.localStorage.setItem("theme", isLight ? "light" : "dark");
+  } catch {
+    // The theme still changes for this page view even if it cannot be saved.
+  }
 });
 
 // ============================================
